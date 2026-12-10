@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+  <title>Papiweb Mate 3er Grado</title>
+  <meta name="description" content="Aplicación educativa interactiva para niños de 3er grado. Desarrollado por Papiweb Desarrollos Informáticos." />
+  <meta name="author" content="Papiweb Desarrollos Informáticos" />
+  <meta name="theme-color" content="#1e3c72" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <div class="encabezado">Papiweb Desarrollos Informáticos</div>
+</head>
+<body>
+  <!-- Pantalla Principal: Portada -->
+  <div id="portada" class="pantalla activa">
+    <div class="contenido">
+      <h1>Papiweb Mate 3er Grado</h1>
+      <p class="subtitulo">Matemáticas divertidas y visuales</p>
+      <p>Ingresa tu nombre:</p>
+      <input type="text" id="entrada-nombre" maxlength="20" placeholder="Tu nombre" autofocus />
+      <button id="btn-jugar">JUGAR</button>
+      <button id="btn-silenciar" class="btn-sound">🔊 Sonido ON</button>
+      <p class="marca">Desarrollado por Papiweb Desarrollos Informáticos</p>
+    </div>
+  </div>
+
+  <!-- Menú Principal -->
+  <div id="menu" class="pantalla">
+    <div class="barra-superior">
+      <h2>¡Hola, <span id="nombre-usuario">Nombre</span>!</h2>
+      <div class="progreso">
+        <label>Puntos: <span id="puntos">0</span></label>
+        <div class="barra"><div id="barra-puntos"></div></div>
+        <label>Racha: <span id="racha">0</span></label>
+        <label>Récord: <span id="record">0</span></label>
+      </div>
+    </div>
+
+    <div class="niveles">
+      <button class="nivel" data-nivel="1" data-bloqueado="false">
+        <span class="icono">🔢</span>
+        <span class="titulo">Nivel 1</span>
+        <span class="descripcion">Sumas y restas con llevadas</span>
+        <span class="progreso-nivel">🟢</span>
+      </button>
+      <button class="nivel" data-nivel="2" data-bloqueado="true">
+        <span class="icono">🎯</span>
+        <span class="titulo">Nivel 2</span>
+        <span class="descripcion">Tablas de multiplicar</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
+      <button class="nivel" data-nivel="3" data-bloqueado="true">
+        <span class="icono">➗</span>
+        <span class="titulo">Nivel 3</span>
+        <span class="descripcion">Divisiones y repartos</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
+      <button class="nivel" data-nivel="4" data-bloqueado="true">
+        <span class="icono">🍕</span>
+        <span class="titulo">Nivel 4</span>
+        <span class="descripcion">Fracciones visuales</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
+      <button class="nivel" data-nivel="5" data-bloqueado="true">
+        <span class="icono">🔷</span>
+        <span class="titulo">Nivel 5</span>
+        <span class="descripcion">Geometría básica</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
+      <button class="nivel" data-nivel="6" data-bloqueado="true">
+        <span class="icono">💵</span>
+        <span class="titulo">Nivel 6</span>
+        <span class="descripcion">Billetes y monedas</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
+      <button class="nivel" data-nivel="7" data-bloqueado="true">
+        <span class="icono">🏆</span>
+        <span class="titulo">Nivel 7</span>
+        <span class="descripcion">Desafío Final Mixto</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
+    </div>
+
+    <button id="btn-volver-menu" class="btn-volver">Volver</button>
+    <button id="btn-silenciar-menu" class="btn-sound">🔊 Sonido ON</button>
+  </div>
+
+  <!-- Plantilla de Nivel -->
+  <div id="nivel" class="pantalla">
+    <div class="barra-superior">
+      <button id="btn-volver-nivel">← Volver</button>
+      <div class="estado">
+        <span id="temporizador" class="temporizador oculto">⏱️ <span>60</span>s</span>
+        <span id="vidas">
+          <span class="corazon">❤️</span>
+          <span class="corazon">❤️</span>
+          <span class="corazon">❤️</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="contenedor-nivel">
+      <h2 id="titulo-nivel">Título del Nivel</h2>
+      <p id="enunciado">Operación o pregunta</p>
+      <div id="visual"></div>
+      <div id="opciones-multiple" class="opciones-multiple"></div>
+      <div class="entrada">
+        <input type="number" id="respuesta" placeholder="0" />
+        <button id="btn-verificar">Verificar</button>
+      </div>
+      <p id="mensaje" class="mensaje"></p>
+    </div>
+
+    <div id="particulas"></div>
+  </div>
+
+  <p class="pie">Papiweb Desarrollos Informáticos © 2025 - Todos los derechos reservados</p>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
